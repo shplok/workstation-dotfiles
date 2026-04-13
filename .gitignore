@@ -1,0 +1,28 @@
+# Ignore symlink to wallpaper (points to local file)
+rofi/.config/rofi/.current_wallpaper
+
+# Ignore any backup files
+*.backup
+*.bak
+*~
+
+# Ignore lazy-lock (nvim plugin versions)
+nvim/.config/nvim/lazy-lock.json
+
+# Ignore compiled files
+*.pyc
+*.o
+*.so
+
+# Ignore OS specific files
+.DS_Store
+Thumbs.db
+
+# Ignore editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore local machine-specific configs
+*local*
