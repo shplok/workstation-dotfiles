@@ -1,0 +1,104 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║  SXHKD CONFIG - Keybindings                               ║
+# ║  Super (Win) key as leader - like Space in nvim           ║
+# ╚═══════════════════════════════════════════════════════════╝
+
+# ═══════════════════════════════════════════════════════════
+# APPLICATIONS
+# ═══════════════════════════════════════════════════════════
+
+# Terminal (like leader in nvim)
+super + Return
+	alacritty
+
+# App launcher (like Telescope in nvim)
+super + d
+	dmenu_run
+
+# File manager
+super + e
+	thunar
+
+# Browser
+super + b
+	brave-browser
+
+# ═══════════════════════════════════════════════════════════
+# BSPWM CONTROLS
+# ═══════════════════════════════════════════════════════════
+
+# Quit/restart bspwm
+super + alt + {q,r}
+	bspc {quit,wm -r}
+
+# Close/kill window
+super + {_,shift + }q
+	bspc node -{c,k}
+
+# Toggle monocle (fullscreen-ish)
+super + m
+	bspc desktop -l next
+
+# Toggle floating/tiling
+super + f
+	bspc node -t ~floating
+
+# ═══════════════════════════════════════════════════════════
+# FOCUS/SWAP - Like window navigation
+# ═══════════════════════════════════════════════════════════
+
+# Focus window in direction (vim-like hjkl)
+super + {h,j,k,l}
+	bspc node -f {west,south,north,east}
+
+# Swap window in direction
+super + shift + {h,j,k,l}
+	bspc node -s {west,south,north,east}
+
+# Focus next/previous window
+super + {_,shift + }Tab
+	bspc node -f {next,prev}.local.!hidden.window
+
+# ═══════════════════════════════════════════════════════════
+# WORKSPACES - Like Harpoon quick jumps (1-4)
+# ═══════════════════════════════════════════════════════════
+
+# Focus or send to workspace 1-9
+super + {1-9}
+	bspc desktop -f '^{1-9}'
+
+super + shift + {1-9}
+	bspc node -d '^{1-9}'
+
+# ═══════════════════════════════════════════════════════════
+# RESIZE - Intuitive direction-based
+# ═══════════════════════════════════════════════════════════
+
+# Expand window by moving edge outward
+super + alt + {h,j,k,l}
+	bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+# Contract window by moving edge inward
+super + alt + shift + {h,j,k,l}
+	bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+
+# ═══════════════════════════════════════════════════════════
+# MEDIA KEYS
+# ═══════════════════════════════════════════════════════════
+
+# Volume
+XF86AudioRaiseVolume
+	pactl set-sink-volume @DEFAULT_SINK@ +5%
+
+XF86AudioLowerVolume
+	pactl set-sink-volume @DEFAULT_SINK@ -5%
+
+XF86AudioMute
+	pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# Brightness
+XF86MonBrightnessUp
+	brightnessctl set +5%
+
+XF86MonBrightnessDown
+	brightnessctl set 5%-

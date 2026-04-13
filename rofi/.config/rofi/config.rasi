@@ -1,0 +1,94 @@
+/* ═══════════════════════════════════════════════════════════
+ * ROFI CONFIG - Everforest Theme  
+ * App launcher matching nvim aesthetic
+ * ═══════════════════════════════════════════════════════════ */
+
+configuration {
+  modi: "drun,run,window";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  display-drun: "Apps";
+  display-run: "Run";
+  display-window: "Windows";
+  drun-display-format: "{name}";
+  font: "monospace 12";
+}
+
+* {
+  /* Everforest colors */
+  bg: #1e2326;
+  bg-alt: #272e33;
+  fg: #d3c6aa;
+  fg-alt: #9da9a0;
+  
+  primary: #a7c080;
+  secondary: #7fbbb3;
+  urgent: #e67e80;
+  
+  background-color: @bg;
+  text-color: @fg;
+  
+  border-color: @primary;
+  separatorcolor: @primary;
+  selected-normal-background: @bg-alt;
+  selected-normal-foreground: @primary;
+}
+
+window {
+  transparency: "real";
+  background-color: @bg;
+  border: 2px;
+  border-color: @primary;
+  border-radius: 8px;
+  width: 600px;
+  padding: 20px;
+}
+
+mainbox {
+  border: 0;
+  padding: 0;
+}
+
+inputbar {
+  children: [ prompt, entry ];
+  spacing: 10px;
+  padding: 10px;
+  border: 0px 0px 2px 0px;
+  border-color: @primary;
+}
+
+prompt {
+  text-color: @primary;
+}
+
+entry {
+  placeholder: "Search...";
+  placeholder-color: @fg-alt;
+}
+
+listview {
+  lines: 10;
+  columns: 1;
+  spacing: 5px;
+  padding: 10px 0px 0px 0px;
+}
+
+element {
+  padding: 8px;
+  border-radius: 4px;
+}
+
+element selected {
+  background-color: @bg-alt;
+  text-color: @primary;
+}
+
+element-text {
+  background-color: inherit;
+  text-color: inherit;
+}
+
+element-icon {
+  size: 24px;
+  background-color: inherit;
+}
